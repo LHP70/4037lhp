@@ -3,153 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>星耀科技 - 智能未来</title>
+    <title>ABC快乐英语 - 小学英语学习乐园</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; }
-        
-        /* 整体深色科技风背景 */
-        body {
-            background-color: #0f172a;
-            color: #e2e8f0;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+        /* ================= 基础设置 ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Microsoft YaHei', sans-serif; }
+        body { background-color: #f0f8ff; color: #333; line-height: 1.6; }
+        a { text-decoration: none; }
 
-        /* 顶部毛玻璃导航 */
+        /* ================= 导航栏 ================= */
         header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 5%;
+            background-color: #fff;
+            padding: 15px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        .logo { font-size: 24px; font-weight: bold; color: #38bdf8; letter-spacing: 2px; }
-        nav a { color: #cbd5e1; text-decoration: none; margin-left: 30px; font-size: 15px; transition: color 0.3s; }
-        nav a:hover { color: #38bdf8; }
+        .logo { font-size: 28px; font-weight: bold; color: #ff6b6b; }
+        .logo span { color: #4ecdc4; }
+        nav a {
+            color: #666;
+            margin-left: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #ff6b6b; }
+        .btn-nav {
+            background: #ffb703;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3);
+        }
 
-        /* 主视觉区域 */
+        /* ================= 首屏横幅 ================= */
         .hero {
-            height: 100vh;
+            background: linear-gradient(135deg, #e0fbfc, #c2f8cb, #fef9c3);
+            padding: 100px 5%;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            text-align: center;
-            padding: 0 20px;
-            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            flex-wrap: wrap;
+            min-height: 70vh;
         }
-        
-        .hero h1 {
-            font-size: 56px;
-            font-weight: 800;
+        .hero-text { width: 50%; }
+        .hero-text h1 {
+            font-size: 52px;
+            color: #1d3557;
             margin-bottom: 20px;
-            /* 渐变文字特效 */
-            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0px #fff;
         }
-        .hero p {
-            font-size: 20px;
-            color: #94a3b8;
-            max-width: 600px;
-            margin-bottom: 40px;
-        }
-
-        /* 发光按钮 */
-        .btn {
+        .hero-text p { font-size: 20px; color: #555; margin-bottom: 30px; }
+        .btn-main {
+            background: #4ecdc4;
+            color: white;
             padding: 15px 40px;
             font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            background: linear-gradient(to right, #3b82f6, #8b5cf6);
-            border: none;
             border-radius: 30px;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4);
+            transition: 0.3s;
+            display: inline-block;
         }
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px -10px #8b5cf6;
+        .btn-main:hover { transform: translateY(-5px); background: #3baea6; }
+
+        .hero-img { width: 45%; text-align: right; }
+        .hero-img img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 15px 15px 0px rgba(255, 107, 107, 0.2);
         }
 
-        /* 特性卡片展示区 */
-        .features {
-            padding: 100px 5%;
+        /* ================= 翻转单词卡片区 ================= */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1d3557;
+            margin: 60px 0 40px;
+        }
+        
+        .word-cards {
             display: flex;
             justify-content: center;
             gap: 30px;
             flex-wrap: wrap;
+            padding: 0 5%;
         }
-        .feature-card {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 40px 30px;
-            width: 320px;
-            transition: transform 0.3s, border-color 0.3s;
+        .flip-card {
+            background-color: transparent;
+            width: 220px;
+            height: 280px;
+            perspective: 1000px; /* 3D效果的关键 */
         }
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: #38bdf8;
-        }
-        .feature-icon { font-size: 40px; margin-bottom: 20px; }
-        .feature-card h3 { font-size: 22px; margin-bottom: 15px; color: #f8fafc; }
-        .feature-card p { color: #94a3b8; font-size: 15px; }
-
-        /* 底部 */
-        footer {
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
             text-align: center;
-            padding: 30px;
-            color: #64748b;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
         }
-    </style>
-</head>
-<body>
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* 卡片正面 */
+        .flip-card-front {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: #1d3557;
+        }
+        .flip-card-front .emoji { font-size: 80px; margin-bottom: 10px; }
+        .flip-card-front h3 { font-size: 24px; }
+        
+        /* 卡片背面 */
+        .flip-card-back {
+            background: linear-gradient(120deg, #fbc2eb 0%, #a6c1ee 100%);
+            color: #333;
+            transform: rotateY(180deg);
+        }
+        .flip-card-back h3 { font-size: 22px; color: #d90429; margin-bottom: 10px; }
+        .flip-card-back p { font-size: 16px; padding: 0 20px; }
 
-    <header>
-        <div class="logo">星耀科技</div>
-        <nav>
-            <a href=" ">首页</a >
-            <a href="#">产品特性</a >
-            <a href="#">技术文档</a >
-            <a href="#">联系我们</a >
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h1>重新定义智能未来</h1>
-        <p>我们致力于提供最前沿的人工智能解决方案，用科技连接世界，为每一个企业注入强劲动力。</p >
-        <button class="btn">立即体验</button>
-    </section>
-
-    <section class="features">
-        <div class="feature-card">
-            <div class="feature-icon">🚀</div>
-            <h3>极速响应</h3>
-            <p>毫秒级的数据处理能力，让您的业务流转如丝般顺滑，告别卡顿与等待。</p >
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🛡️</div>
-            <h3>安全可靠</h3>
-            <p>采用银行级加密技术，全方位守护您的数据安全，让隐私保护固若金汤。</p >
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">💡</div>
-            <h3>智能驱动</h3>
-            <p>内置强大的深度学习算法，自动优化业务流程，帮您做出更聪明的决策。</p >
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 星耀科技 版权所有 | 探索无限可能</p >
-    </footer>
-
-</body>
-</html>
+        /* ================= 课程表区域 ================= */
+        .schedule {
+            background: white;
+            padding: 60px 5%;
+            margin-top: 60px;
+        }
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-collapse: collaps
