@@ -2,58 +2,46 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>关于我们 - 萌宠之家</title>
-    <style>
-        body {
-            background-color: #fff0f5;
-            font-family: sans-serif;
-            text-align: center;
-            padding: 50px 20px;
-            color: #444;
-        }
-
-        h1 {
-            color: #ff69b4;
-            font-size: 40px;
-        }
-
-        nav {
-            margin-bottom: 30px;
-        }
-
-        nav a {
-            margin: 0 15px;
-            text-decoration: none;
-            color: #ff69b4;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .about-box {
-            background-color: white;
-            width: 500px;
-            max-width: 90%;
-            margin: 20px auto;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.2);
-            line-height: 1.8;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>🐾 关于我们 🐾</h1>
-
-    <nav>
-        <a href=" ">首页</a >
-        <a href="animals.html">更多动物</a >
-        <a href="about.html">关于我们</a >
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href=" ">🐾 萌宠之家</a >
+            <div class="nav-links">
+                <a href="index.html">首页</a >
+                <a href="home.html">动物认识</a >
+                <a href="quiz.html">趣味练习</a >
+                <a href="guess.html">猜动物</a >
+                <a href="classify.html">动物分类</a >
+                <a href="wrong.html">错题本</a >
+                <a href="about.html" class="active">关于</a >
+            </div>
+        </div>
     </nav>
 
-    <div class="about-box">
-        <p>欢迎来到萌宠之家！</p >
-        <p>我们喜欢小动物，希望通过这个网站，让更多人了解、爱护可爱的宠物。</p >
-        <p>每一个小动物都值得被温柔对待。</p >
-    </div>
+    <main class="section">
+        <div class="container">
+            <div class="about-box">
+                <div class="module-icon">ℹ️</div>
+                <h1>关于我们</h1>
+                <p>
+                    萌宠之家是一个分享动物知识和养宠故事的小网站。
+                    我们希望大家能够了解动物、爱护动物，做到文明养宠。
+                </p >
+                <p>
+                    真正的喜欢，不只是把宠物带回家，更是长期的陪伴、照顾和责任。
+                </p >
+                <p>
+                    网站包含动物介绍、选择题练习、猜动物、动物分类和错题本等功能，
+                    可以帮助大家在游戏中学习更多动物知识。
+                </p >
+            </div>
+        </div>
+    </main>
+
+    <footer>© 2026 萌宠之家</footer>
 </body>
 </html>
