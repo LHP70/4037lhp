@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看描述猜动物 - 萌宠之家</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href=" ">🐾 萌宠之家</a >
+            <div class="nav-links">
+                <a href="index.html">首页</a >
+                <a href="home.html">动物认识</a >
+                <a href="quiz.html">趣味练习</a >
+                <a href="guess.html" class="active">猜动物</a >
+                <a href="classify.html">动物分类</a >
+                <a href="wrong.html">错题本</a >
+                <a href="about.html">关于</a >
+            </div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container">
+            <div class="quiz-box">
+                <div class="module-icon">🔍</div>
+                <h1>看描述猜动物</h1>
+                <p>阅读下面的描述，输入正确的动物名称。</p >
+
+                <div class="question">
+                    <h2 id="guessQuestion"></h2>
+                    <input
+                        id="guessInput"
+                        class="input-box"
+                        type="text"
+                        placeholder="请输入动物名称"
+                    >
+                    <div id="guessFeedback" class="answer-feedback"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn" onclick="checkGuess()">提交答案</button>
+                    <button class="btn btn-blue" onclick="nextGuess()">换一题</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>© 2026 萌宠之家</footer>
+    <script src="script.js"></script>
+</body>
+</html>
