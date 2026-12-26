@@ -2,74 +2,79 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>萌宠之家</title>
-    <style>
-        body {
-            background-color: #fff0f5;
-            font-family: sans-serif;
-            text-align: center;
-            padding: 50px 20px;
-            color: #444;
-        }
-
-        h1 {
-            color: #ff69b4;
-            font-size: 40px;
-        }
-
-        nav {
-            margin-bottom: 30px;
-        }
-
-        nav a {
-            margin: 0 15px;
-            text-decoration: none;
-            color: #ff69b4;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .pet-card {
-            background-color: white;
-            width: 300px;
-            margin: 20px auto;
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.2);
-        }
-
-        .pet-card h2 {
-            color: #ff69b4;
-            margin-top: 0;
-        }
-
-        .emoji {
-            font-size: 60px;
-            margin: 10px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>🐾 萌宠之家 🐾</h1>
-
-    <nav>
-        <a href=" ">首页</a >
-        <a href="animals.html">更多动物</a >
-        <a href="about.html">关于我们</a >
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href=" ">🐾 萌宠之家</a >
+            <div class="nav-links">
+                <a href="index.html" class="active">首页</a >
+                <a href="home.html">动物认识</a >
+                <a href="quiz.html">趣味练习</a >
+                <a href="guess.html">猜动物</a >
+                <a href="classify.html">动物分类</a >
+                <a href="wrong.html">错题本</a >
+                <a href="about.html">关于</a >
+            </div>
+        </div>
     </nav>
 
-    <p>欢迎来到可爱小动物的世界！</p >
+    <section class="hero">
+        <h1>萌宠之家</h1>
+        <p>认识小动物，学习动物知识，完成趣味练习！</p >
+    </section>
 
-    <div class="pet-card">
-        <div class="emoji">🐶</div>
-        <h2>小狗</h2>
-        <p>人类最忠诚的好朋友</p >
-    </div>
+    <section class="section">
+        <div class="container">
+            <div class="module-list">
+                <div class="module-card">
+                    <div class="module-icon">🐶</div>
+                    <h2>认识动物</h2>
+                    <p>查看小狗、小猫、兔子、仓鼠等动物的介绍。</p >
+                    <a class="btn" href="home.html">开始认识</a >
+                </div>
 
-    <div class="pet-card">
-        <div class="emoji">🐱</div>
-        <h2>小猫</h2>
-        <p>高冷又可爱的毛孩子</p >
-    </div>
+                <div class="module-card">
+                    <div class="module-icon">📝</div>
+                    <h2>看动物选答案</h2>
+                    <p>根据题目选择正确答案，答错自动保存到错题本。</p >
+                    <a class="btn" href="quiz.html">开始练习</a >
+                </div>
+
+                <div class="module-card">
+                    <div class="module-icon">🔍</div>
+                    <h2>看描述猜动物</h2>
+                    <p>阅读动物特点，猜出它是什么动物。</p >
+                    <a class="btn" href="guess.html">开始练习</a >
+                </div>
+
+                <div class="module-card">
+                    <div class="module-icon">🧩</div>
+                    <h2>动物分类练习</h2>
+                    <p>把动物分到哺乳动物、鸟类、爬行动物等类别中。</p >
+                    <a class="btn" href="classify.html">开始练习</a >
+                </div>
+
+                <div class="module-card">
+                    <div class="module-icon">📒</div>
+                    <h2>错题本</h2>
+                    <p>自动保存答错的题目，方便以后复习。</p >
+                    <a class="btn" href="wrong.html">查看错题</a >
+                </div>
+
+                <div class="module-card">
+                    <div class="module-icon">ℹ️</div>
+                    <h2>关于我们</h2>
+                    <p>了解萌宠之家的内容和文明养宠知识。</p >
+                    <a class="btn" href="about.html">查看详情</a >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>© 2026 萌宠之家 · 用爱守护小动物</footer>
 </body>
 </html>
