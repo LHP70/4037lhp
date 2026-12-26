@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动物分类练习 - 萌宠之家</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href=" ">🐾 萌宠之家</a >
+            <div class="nav-links">
+                <a href="index.html">首页</a >
+                <a href="home.html">动物认识</a >
+                <a href="quiz.html">趣味练习</a >
+                <a href="guess.html">猜动物</a >
+                <a href="classify.html" class="active">动物分类</a >
+                <a href="wrong.html">错题本</a >
+                <a href="about.html">关于</a >
+            </div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container">
+            <div class="quiz-box">
+                <div class="module-icon">🧩</div>
+                <h1>动物分类练习</h1>
+                <p>先选择一个动物，再选择它所属的类别。</p >
+
+                <div class="animal-pool" id="animalPool"></div>
+
+                <div class="category-grid">
+                    <div class="category-card" data-category="哺乳动物">
+                        <div class="icon">🐾</div>
+                        <h3>哺乳动物</h3>
+                    </div>
+
+                    <div class="category-card" data-category="鸟类">
+                        <div class="icon">🪶</div>
+                        <h3>鸟类</h3>
+                    </div>
+
+                    <div class="category-card" data-category="爬行动物">
+                        <div class="icon">🐢</div>
+                        <h3>爬行动物</h3>
+                    </div>
+
+                    <div class="category-card" data-category="鱼类">
+                        <div class="icon">🐟</div>
+                        <h3>鱼类</h3>
+                    </div>
+                </div>
+
+                <div id="classifyFeedback" class="answer-feedback"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>© 2026 萌宠之家</footer>
+    <script src="script.js"></script>
+</body>
+</html>
