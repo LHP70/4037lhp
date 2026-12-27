@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>看描述猜动物 - 萌宠之家</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .guess-container { background:#fff; border-radius:20px; padding:40px 20px; text-align:center; margin:20px auto; max-width:500px; box-shadow:0 5px 15px rgba(0,0,0,0.08); }
+        #guessQuestion { font-size:20px; color:#333; margin:20px 0; min-height:30px; line-height:1.6; }
+        .input-box { width:80%; padding:12px; border:2px solid #cde; border-radius:10px; font-size:16px; outline:none; }
+        .btn-group { margin-top:25px; }
+        .btn { padding:12px 30px; border:none; border-radius:25px; font-size:16px; color:#fff; cursor:pointer; margin:0 10px; background:linear-gradient(90deg,#ff6b9d,#ff8fab); }
+        .btn-blue { background:linear-gradient(90deg,#4facfe,#3a86ff); }
+        #guessFeedback { margin-top:15px; font-weight:bold; }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -24,21 +33,14 @@
 
     <main class="section">
         <div class="container">
-            <div class="quiz-box">
-                <div class="module-icon">🔍</div>
+            <div class="guess-container">
+                <div style="font-size:50px;">🔍</div>
                 <h1>看描述猜动物</h1>
                 <p>阅读下面的描述，输入正确的动物名称。</p >
 
-                <div class="question">
-                    <h2 id="guessQuestion"></h2>
-                    <input
-                        id="guessInput"
-                        class="input-box"
-                        type="text"
-                        placeholder="请输入动物名称"
-                    >
-                    <div id="guessFeedback" class="answer-feedback"></div>
-                </div>
+                <h2 id="guessQuestion">正在加载题目...</h2>
+                <input id="guessInput" class="input-box" type="text" placeholder="请输入动物名称">
+                <div id="guessFeedback"></div>
 
                 <div class="btn-group">
                     <button class="btn" onclick="checkGuess()">提交答案</button>
@@ -48,8 +50,55 @@
         </div>
     </main>
 
-    <footer>© 2026 萌宠之家</footer>
-    <script src="script.js"></script>
+    <script>
+        const questions = [
+            { desc: "我长着长长的耳朵，蹦蹦跳跳，最爱吃胡萝卜和青菜。", answer: "兔子" },
+            { desc: "我是人类最忠诚的好朋友，喜欢啃骨头，遇到陌生人会汪汪叫。", answer: "狗" },
+            { desc: "我体型小小的，喜欢把食物藏在腮帮子里，晚上爱跑滚轮。", answer: "仓鼠" },
+            { desc: "我长着胡须，走路静悄悄的，喜欢晒太阳，还会喵喵叫。", answer: "猫" },
+            { desc: "我胖乎乎的，最爱吃竹子，是中国的国宝。", answer: "熊猫" },
+            { desc: "我脖子很长，身上有漂亮的花纹，喜欢吃树顶上的叶子。", answer: "长颈鹿" },
+            { desc: "我是百兽之王，头上有个“王”字，吼声震天。", answer: "老虎" },
+            { desc: "我长着长长的鼻子，耳朵像大扇子，还会用鼻子喷水洗澡。", answer: "大象" },
+            { desc: "我生活在南极，身穿黑白礼服，走路摇摇摆摆，游泳超厉害。", answer: "企鹅" },
+            { desc: "我背着重重的小房子，走路很慢，遇到危险会缩进壳里。", answer: "乌龟" },
+            { desc: "我住在森林里，聪明又狡猾，尾巴毛茸茸的。", answer: "狐狸" },
+            { desc: "我浑身长满尖刺，遇到危险会缩成一团球。", answer: "刺猬" },
+            { desc: "我是丛林里的攀爬高手，手脚很长，最爱吃香蕉。", answer: "猴子" },
+            { desc: "我是“沙漠之舟”，背上高高隆起驼峰，能好几天不喝水。", answer: "骆驼" },
+            { desc: "我生活在澳大利亚，肚子有个育儿袋，喜欢抱着树干睡觉。", answer: "考拉" },
+            { desc: "我生活在海洋里，是地球上最大的动物，会从头顶喷水柱。", answer: "鲸鱼" },
+            { desc: "我有着黑白相间的条纹，奔跑速度飞快，像穿着斑马线外衣。", answer: "斑马" },
+            { desc: "我会吐丝结网，专门捕捉蚊子苍蝇等小飞虫。", answer: "蜘蛛" },
+            { desc: "我长着彩色的大翅膀，喜欢在花丛中飞舞采蜜。", answer: "蝴蝶" },
+            { desc: "我早上会准时打鸣叫醒大家，长着红红的鸡冠。", answer: "公鸡" }
+        ];
+
+        let current = null;
+
+        function loadQuestion() {
+            current = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById("guessQuestion").textContent = current.desc;
+            document.getElementById("guessInput").value = "";
+            document.getElementById("guessFeedback").textContent = "";
+        }
+
+        function checkGuess() {
+            const ans = document.getElementById("guessInput").value.trim();
+            const fb = document.getElementById("guessFeedback");
+            if (!ans) { fb.textContent = "请先输入答案哦！"; fb.style.color = "#999"; return; }
+            if (ans === current.answer) {
+                fb.textContent = "✅ 回答正确！真棒！";
+                fb.style.color = "green";
+            } else {
+                fb.textContent = "❌ 不对哦，正确答案是：" + current.answer;
+                fb.style.color = "red";
+            }
+        }
+
+        function nextGuess() { loadQuestion(); }
+
+        window.onload = loadQuestion;
+    </script>
 </body>
 </html>
-<script src="script.js"></script>
