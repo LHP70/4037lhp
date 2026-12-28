@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>错题本 - 萌宠之家</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .wrong-box { background:#fff; border-radius:20px; padding:30px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+        #wrongList { text-align:left; margin:20px 0; }
+        .wrong-item { background:#fff0f5; border-left:5px solid #ff6b9d; padding:12px 15px; border-radius:10px; margin-bottom:10px; font-size:15px; line-height:1.6; }
+        .btn-gray { background:#999; color:#fff; border:none; padding:10px 25px; border-radius:20px; cursor:pointer; }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -25,22 +31,45 @@
     <main class="section">
         <div class="container">
             <div class="wrong-box">
-                <div class="module-icon">📒</div>
+                <div class="module-icon" style="font-size:40px;">📒</div>
                 <h1>错题本</h1>
                 <p>答错的题目会自动保存在这里，方便以后复习。</p >
-
                 <div id="wrongList"></div>
-
                 <div class="btn-group">
-                    <button class="btn btn-gray" onclick="clearWrongQuestions(); location.reload();">
-                        清空错题
-                    </button>
+                    <button class="btn-gray" onclick="clearWrongQuestions()">清空错题</button>
                 </div>
             </div>
         </div>
     </main>
 
     <footer>© 2026 萌宠之家</footer>
-    <script src="script.js"></script>
+
+    <script>
+        const WRONG_KEY = 'petWrongQuestions';
+
+        function showWrongList() {
+            const box = document.getElementById('wrongList');
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(WRONG_KEY)) || []; } catch(e) {}
+            if (list.length === 0) {
+                box.innerHTML = '<p style="text-align:center;color:#999;">暂时没有错题，真棒！</p >';
+                return;
+            }
+            box.innerHTML = list.map(item => `
+                <div class="wrong-item">
+                    <strong>题目：</strong>${item.title}<br>
+                    <span style="color:red;">你的答案：${item.userAnswer}</span><br>
+                    <span style="color:green;">正确答案：${item.correctAnswer}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearWrongQuestions() {
+            localStorage.removeItem(WRONG_KEY);
+            showWrongList();
+        }
+
+        window.onload = showWrongList;
+    </script>
 </body>
 </html>
