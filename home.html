@@ -5,6 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>动物认识 - 萌宠之家</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .animal-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 5px solid #4facfe;
+        }
+        .animal-card:hover { transform: translateY(-5px); }
+        .animal-emoji { font-size: 48px; margin-bottom: 10px; }
+        .animal-card h3 { color: #3a86ff; margin-bottom: 8px; font-size: 20px; }
+        .animal-card p { color: #555; font-size: 14px; line-height: 1.6; }
+        .category-tag {
+            display: inline-block;
+            background: #e0f7fa;
+            color: #0077b6;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -22,45 +53,77 @@
         </div>
     </nav>
 
-    <section class="hero">
-        <h1>认识小动物</h1>
-        <p>点击动物卡片，查看详细介绍。</p >
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="module-list">
-                <a class="module-card" href="dog.html">
-                    <div class="module-icon">🐶</div>
-                    <h2>小狗</h2>
-                    <p>人类最忠诚的好朋友，活泼又热情。</p >
-                    <span class="btn">查看介绍</span>
-                </a >
-
-                <a class="module-card" href="cat.html">
-                    <div class="module-icon">🐱</div>
-                    <h2>小猫</h2>
-                    <p>高冷又可爱，喜欢晒太阳。</p >
-                    <span class="btn">查看介绍</span>
-                </a >
-
-                <a class="module-card" href="rabbit.html">
-                    <div class="module-icon">🐰</div>
-                    <h2>兔子</h2>
-                    <p>软软萌萌，喜欢吃干草。</p >
-                    <span class="btn">查看介绍</span>
-                </a >
-
-                <a class="module-card" href="hamster.html">
-                    <div class="module-icon">🐹</div>
-                    <h2>仓鼠</h2>
-                    <p>体型小巧，喜欢储存食物。</p >
-                    <span class="btn">查看介绍</span>
-                </a >
+    <main class="section">
+        <h1 style="text-align:center; color:#3a86ff; margin:20px 0;">🐾 动物大百科</h1>
+        <div class="animal-grid">
+            <div class="animal-card">
+                <div class="animal-emoji">🐰</div>
+                <h3>兔子</h3>
+                <p>长着长长的耳朵，蹦蹦跳跳，最爱吃胡萝卜和青菜。性格温顺，是很多小朋友喜欢的宠物。</p >
+                <span class="category-tag">哺乳动物 · 宠物</span>
             </div>
-        </div>
-    </section>
-
-    <footer>© 2026 萌宠之家</footer>
-</body>
-</html>
+            <div class="animal-card">
+                <div class="animal-emoji">🐶</div>
+                <h3>狗</h3>
+                <p>人类最忠诚的好朋友，喜欢啃骨头，嗅觉和听觉非常灵敏，遇到陌生人会汪汪叫。</p >
+                <span class="category-tag">哺乳动物 · 宠物</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐹</div>
+                <h3>仓鼠</h3>
+                <p>体型小小的，喜欢把食物藏在腮帮子里搬运，晚上精力旺盛爱跑滚轮。</p >
+                <span class="category-tag">哺乳动物 · 宠物</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐱</div>
+                <h3>猫</h3>
+                <p>长着胡须，走路静悄悄的，喜欢晒太阳，白天爱睡觉，夜晚眼睛特别亮，还会喵喵叫。</p >
+                <span class="category-tag">哺乳动物 · 宠物</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐼</div>
+                <h3>熊猫</h3>
+                <p>胖乎乎的，黑白相间，最爱吃竹子，是中国特有的珍稀国宝，憨态可掬。</p >
+                <span class="category-tag">哺乳动物 · 国宝</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🦒</div>
+                <h3>长颈鹿</h3>
+                <p>脖子非常长，身上有漂亮的花纹，喜欢吃树顶上的叶子，是世界上最高的陆生动物。</p >
+                <span class="category-tag">哺乳动物 · 草原</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐯</div>
+                <h3>老虎</h3>
+                <p>被称为百兽之王，额头上的花纹像“王”字，力气大、吼声震天，喜欢独居。</p >
+                <span class="category-tag">哺乳动物 · 猛兽</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐘</div>
+                <h3>大象</h3>
+                <p>长着长长的鼻子，耳朵像大扇子，可以用鼻子喝水、喷水洗澡，陆地最大哺乳动物。</p >
+                <span class="category-tag">哺乳动物 · 大型</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐧</div>
+                <h3>企鹅</h3>
+                <p>生活在寒冷的南极，身穿黑白礼服，走路摇摇摆摆，却是游泳和潜水高手。</p >
+                <span class="category-tag">鸟类 · 极地</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐢</div>
+                <h3>乌龟</h3>
+                <p>背着重重的小房子，走路很慢，遇到危险会把头和四肢缩进壳里保护自己。</p >
+                <span class="category-tag">爬行动物</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🦊</div>
+                <h3>狐狸</h3>
+                <p>住在森林里，聪明又狡猾，耳朵尖尖，尾巴毛茸茸的，非常机敏。</p >
+                <span class="category-tag">哺乳动物 · 森林</span>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🦔</div>
+                <h3>刺猬</h3>
+                <p>浑身长满尖刺，遇到危险会缩成一团球，喜欢吃昆虫和果实，夜间活动。</p >
+                <span class="category-tag">哺乳动物 · 小型</sp
