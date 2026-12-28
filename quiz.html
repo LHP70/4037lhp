@@ -4,109 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>趣味练习 - 萌宠之家</title>
-    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 50%, #fce4ec 100%);
-            min-height: 100vh;
-            color: #333;
-            font-family: 'Microsoft YaHei', sans-serif;
-            margin: 0;
-        }
-        .navbar {
-            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
-            padding: 15px 20px;
-            border-radius: 0 0 25px 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-        .nav-inner {
-            max-width: 900px; margin: 0 auto;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
-        .logo { font-size: 22px; font-weight: bold; color: #fff; text-decoration: none; }
-        .nav-links a {
-            color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;
-            padding: 6px 12px; border-radius: 15px; background: rgba(255,255,255,0.2);
-            margin: 0 4px;
-        }
-        .nav-links a.active { background: #fff; color: #4facfe; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Microsoft YaHei', sans-serif; }
+        body { background: linear-gradient(135deg, #e0f7fa, #fff9c4, #fce4ec); min-height:100vh; color:#333; }
+        .navbar { background: linear-gradient(90deg, #4facfe, #00f2fe); padding:15px 20px; border-radius:0 0 25px 25px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+        .nav-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+        .logo { font-size:22px; font-weight:bold; color:#fff; text-decoration:none; }
+        .nav-links a { color:#fff; text-decoration:none; font-weight:bold; font-size:14px; padding:6px 12px; border-radius:15px; background:rgba(255,255,255,0.2); margin:0 4px; }
+        .nav-links a.active { background:#fff; color:#4facfe; }
 
-        .container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
-        .card {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-        h1 { text-align: center; color: #3a86ff; margin-bottom: 10px; }
-        .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 14px; }
+        .container { max-width:800px; margin:30px auto; padding:0 15px; }
+        .card { background:rgba(255,255,255,0.9); border-radius:20px; padding:30px; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+        h1 { text-align:center; color:#3a86ff; margin-bottom:10px; }
+        .subtitle { text-align:center; color:#888; margin-bottom:30px; font-size:14px; }
 
-        .question {
-            background: #f8fbff;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            border-left: 5px solid #4facfe;
-        }
-        .question h3 { margin: 0 0 15px 0; font-size: 18px; color: #222; }
-        .options label {
-            display: block;
-            padding: 10px 15px;
-            margin-bottom: 8px;
-            background: #fff;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 15px;
-        }
-        .options label:hover { border-color: #4facfe; background: #eef8ff; }
-        .options input[type="radio"] { margin-right: 10px; }
+        .question { background:#f8fbff; padding:20px; border-radius:15px; margin-bottom:20px; border-left:5px solid #4facfe; }
+        .question h3 { margin:0 0 15px 0; font-size:18px; color:#222; }
+        .options label { display:block; padding:10px 15px; margin-bottom:8px; background:#fff; border:2px solid #e0e0e0; border-radius:10px; cursor:pointer; transition:0.2s; font-size:15px; }
+        .options label:hover { border-color:#4facfe; background:#eef8ff; }
+        .options input[type="radio"] { margin-right:10px; }
 
-        /* 正确与错误样式 */
-        .option-correct { border-color: #2ecc71 !important; background: #eafaf1 !important; }
-        .option-wrong { border-color: #ff6b6b !important; background: #ffeaea !important; }
+        .option-correct { border-color:#2ecc71 !important; background:#eafaf1 !important; }
+        .option-wrong { border-color:#ff6b6b !important; background:#ffeaea !important; }
 
-        .submit-area { text-align: center; margin-top: 30px; }
-        .big-btn {
-            padding: 14px 40px;
-            border-radius: 30px;
-            border: none;
-            font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            background: linear-gradient(90deg, #ff6b9d, #ff8fab);
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
-            transition: 0.3s;
-        }
-        .big-btn:hover { transform: translateY(-2px); }
-        .big-btn-reset {
-            margin-left: 10px;
-            background: linear-gradient(90deg, #4facfe, #3a86ff);
-            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
-        }
-        #quizResult {
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            margin-top: 25px;
-            min-height: 30px;
-        }
+        .submit-area { text-align:center; margin-top:30px; }
+        .big-btn { padding:14px 40px; border-radius:30px; border:none; font-size:18px; font-weight:bold; color:#fff; background:linear-gradient(90deg,#ff6b9d,#ff8fab); cursor:pointer; box-shadow:0 5px 15px rgba(255,107,157,0.3); transition:0.3s; }
+        .big-btn:hover { transform:translateY(-2px); }
+        .big-btn-reset { margin-left:10px; background:linear-gradient(90deg,#4facfe,#3a86ff); box-shadow:0 5px 15px rgba(79,172,254,0.3); }
+        #quizResult { text-align:center; font-size:22px; font-weight:bold; margin-top:25px; min-height:30px; }
     </style>
 </head>
 <body>
 
     <nav class="navbar">
         <div class="nav-inner">
-            <a class="logo" href=" ">🐾 萌宠之家</a >
+            <a class="logo" href="index.html">🐾 萌宠之家</a>
             <div class="nav-links">
-                <a href="index.html">首页</a >
-                <a href="home.html">动物认识</a >
-                <a href="quiz.html" class="active">趣味练习</a >
-                <a href="guess.html">猜动物</a >
-                <a href="classify.html">动物分类</a >
-                <a href="wrong.html">错题本</a >
+                <a href="index.html">首页</a>
+                <a href="home.html">动物认识</a>
+                <a href="quiz.html" class="active">趣味练习</a>
+                <a href="guess.html">猜动物</a>
+                <a href="classify.html">动物分类</a>
+                <a href="wrong.html">错题本</a>
             </div>
         </div>
     </nav>
@@ -114,12 +53,8 @@
     <div class="container">
         <div class="card">
             <h1>📝 看动物选答案</h1>
-            <p class="subtitle">共 10 道题，选择正确答案，答错会自动保存到错题本。</p >
-
-            <form id="quizForm">
-                <!-- 题目由 JS 自动生成 -->
-            </form>
-
+            <p class="subtitle">共 10 道题，选择正确答案，答错会自动保存到错题本。</p>
+            <form id="quizForm"></form>
             <div class="submit-area">
                 <button type="button" class="big-btn" onclick="submitQuiz()">提交答案</button>
                 <button type="button" class="big-btn big-btn-reset" onclick="resetQuiz()">再做一次</button>
@@ -133,4 +68,72 @@
             { q: "小狗通常用什么方式表达开心？", options: ["一直睡觉", "摇尾巴", "躲起来", "不吃东西"], answer: "摇尾巴" },
             { q: "小猫喜欢用什么来磨爪子？", options: ["玻璃", "金属门", "猫抓板", "石头"], answer: "猫抓板" },
             { q: "小兔子最爱吃下面哪种食物？", options: ["骨头", "胡萝卜和青菜", "竹子", "小鱼"], answer: "胡萝卜和青菜" },
-            { q: "仓鼠喜欢把食物藏在身体的哪个部位？", options: ["肚子里", "尾巴里", "腮帮子里",
+            { q: "仓鼠喜欢把食物藏在身体的哪个部位？", options: ["肚子里", "尾巴里", "腮帮子里", "脚底下"], answer: "腮帮子里" },
+            { q: "下面哪种动物是中国的国宝？", options: ["老虎", "熊猫", "大象", "长颈鹿"], answer: "熊猫" },
+            { q: "企鹅主要生活在地球的哪个地方？", options: ["沙漠", "热带雨林", "南极", "高山"], answer: "南极" },
+            { q: "哪种动物的脖子特别长，能吃到树顶的叶子？", options: ["斑马", "长颈鹿", "骆驼", "猴子"], answer: "长颈鹿" },
+            { q: "被称为“百兽之王”的是哪种动物？", options: ["狮子", "老虎", "狐狸", "大象"], answer: "老虎" },
+            { q: "乌龟遇到危险时通常会怎么做？", options: ["跑得飞快", "把头缩进壳里", "大声叫", "跳进河里"], answer: "把头缩进壳里" },
+            { q: "哪种动物早上会准时打鸣叫醒大家？", options: ["小猫", "公鸡", "小狗", "蝴蝶"], answer: "公鸡" }
+        ];
+
+        const form = document.getElementById("quizForm");
+
+        function renderQuiz() {
+            form.innerHTML = quizData.map((item, index) => `
+                <div class="question" data-answer="${item.answer}">
+                    <h3>${index + 1}. ${item.q}</h3>
+        <div class="options">
+                        ${item.options.map(opt => `
+                            <label>
+                                <input type="radio" name="q${index}" value="${opt}">
+                                ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        function submitQuiz() {
+            const questions = document.querySelectorAll(".question");
+            let score = 0;
+            let wrongList = JSON.parse(localStorage.getItem('petWrongQuestions')) || [];
+            questions.forEach((qEl, idx) => {
+                const correctAnswer = qEl.dataset.answer;
+                const selected = qEl.querySelector('input[type="radio"]:checked');
+                const labels = qEl.querySelectorAll("label");
+                labels.forEach(label => label.classList.remove("option-correct", "option-wrong"));
+                if (!selected) return;
+                const userAnswer = selected.value;
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    selected.parentElement.classList.add("option-correct");
+                } else {
+                    selected.parentElement.classList.add("option-wrong");
+                    labels.forEach(label => {
+                        if (label.textContent.includes(correctAnswer)) label.classList.add("option-correct");
+                    });
+                    const exists = wrongList.some(item => item.title === quizData[idx].q);
+                    if (!exists) {
+                        wrongList.push({
+                            title: quizData[idx].q,
+                            userAnswer: userAnswer,
+                            correctAnswer: correctAnswer,
+                            time: new Date().toLocaleString()
+                        });
+                    }
+                }
+            });
+            localStorage.setItem('petWrongQuestions', JSON.stringify(wrongList));
+            const resultBox = document.getElementById("quizResult");
+            resultBox.textContent = `你答对了 ${score} / ${quizData.length} 题！`;
+            resultBox.style.color = score === quizData.length ? "#2ecc71" : "#e67e22";
+        }
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById("quizResult").textContent = "";
+        }
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>            
