@@ -86,7 +86,11 @@
         function checkGuess() {
             const ans = document.getElementById("guessInput").value.trim();
             const fb = document.getElementById("guessFeedback");
-            if (!ans) { fb.textContent = "请先输入答案哦！"; fb.style.color = "#999"; return; }
+            if (!ans) {
+                fb.textContent = "请先输入答案哦！";
+                fb.style.color = "#999";
+                return;
+            }
             if (ans === current.answer) {
                 fb.textContent = "✅ 回答正确！真棒！";
                 fb.style.color = "green";
@@ -96,7 +100,9 @@
             }
         }
 
-        function nextGuess() { loadQuestion(); }
+        function nextGuess() {
+            loadQuestion();
+        }
 
         window.onload = loadQuestion;
     </script>
